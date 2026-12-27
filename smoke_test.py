@@ -40,9 +40,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         model_path = Path(tmp) / "model.onnx"
         w, b = make_test_model(model_path)
-        policy = ShapePolicy(dims=(Shape({"batch": 2}),))
+        policy = ShapePolicy(dims=(Shape(batch=2),))
         session = OrtSession(model_path, policy=policy)
-        graph = session.for_shape(Shape({"batch": 2}))
+        graph = session.for_shape(Shape(batch=2))
 
         x = np.random.default_rng(11).standard_normal((2, 16)).astype(np.float32)
         ref = np.maximum(0.0, x @ w + b)
