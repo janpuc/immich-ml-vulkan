@@ -31,10 +31,9 @@ jobs:
       - name: Verify WebGpuExecutionProvider end-to-end inside container on Mesa Lavapipe
         run: |
           docker run --rm \
-            -e VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json \
             -v "${PWD}/smoke_test.py:/tmp/smoke_test.py:ro" \
             immich-ml-vulkan:test \
-            /opt/venv/bin/python /tmp/smoke_test.py
+            sh -c 'ls -la /usr/share/vulkan/icd.d/ && vulkaninfo --summary && /opt/venv/bin/python /tmp/smoke_test.py'
 
       - name: Log in to GHCR
         if: github.event_name == 'push'
